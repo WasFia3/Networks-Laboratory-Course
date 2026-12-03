@@ -9,6 +9,7 @@ results, and notes on what went wrong and how I fixed it.
 | 02 | [Static Routing](lab02-static-routing/) | Packet Tracer |
 | 03 | [Dynamic Routing: RIPv2 & EIGRP](lab03-dynamic-routing/) | Packet Tracer |
 | 04 | [Dynamic Routing 2: OSPF](lab04-ospf/) | Packet Tracer |
+| 06 | [DHCP, DNS, Email & Web Servers](lab06-server-config/) | Packet Tracer |
 
 ## Folder layout (each lab)
 ```
