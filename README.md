@@ -6,8 +6,8 @@ results, and notes on what went wrong and how I fixed it.
 
 | # | Lab | Tools |
 |---|-----|-------|
-| 01 | [Physical LAN Setup & Monitoring](lab01-physical-lan/) | Real router, PuTTY, cables |
 | 02 | [Static Routing](lab02-static-routing/) | Packet Tracer |
+| 03 | [Dynamic Routing: RIPv2 & EIGRP](lab03-dynamic-routing/) | Packet Tracer |
 
 ## Folder layout (each lab)
 ```
