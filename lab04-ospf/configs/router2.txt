@@ -1,0 +1,76 @@
+! Router2 (OSPF process 1) — show running-config
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Router
+!
+ip cef
+no ipv6 cef
+!
+interface Loopback0
+ ip address 172.39.0.1 255.255.255.0
+!
+interface Loopback1
+ ip address 172.39.1.1 255.255.255.0
+!
+interface Loopback2
+ ip address 172.39.2.1 255.255.255.0
+!
+interface Loopback3
+ ip address 172.39.3.1 255.255.255.0
+!
+interface Loopback4
+ ip address 172.39.4.1 255.255.255.0
+!
+interface Loopback5
+ ip address 172.39.5.1 255.255.255.0
+!
+interface FastEthernet0/0
+ ip address 192.39.1.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial2/0
+ ip address 192.39.0.2 255.255.255.252
+!
+interface Serial3/0
+ ip address 192.39.0.13 255.255.255.252
+!
+interface FastEthernet4/0
+ no ip address
+ shutdown
+!
+interface FastEthernet5/0
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ area 1 range 172.39.0.0 255.255.248.0
+ network 192.39.0.0 0.0.0.3 area 0
+ network 192.39.0.12 0.0.0.3 area 0
+ network 192.39.1.0 0.0.0.255 area 1
+ network 172.39.0.0 0.0.3.255 area 1
+ network 172.39.4.0 0.0.1.255 area 1
+!
+ip classless
+!
+ip flow-export version 9
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+end
