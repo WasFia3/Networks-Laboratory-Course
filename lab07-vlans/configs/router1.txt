@@ -1,0 +1,46 @@
+! Router1 — show running-config (unused interfaces omitted)
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Router
+!
+ip cef
+no ipv6 cef
+!
+interface FastEthernet0/0.40
+ encapsulation dot1Q 40
+ ip address 192.39.40.1 255.255.255.0
+!
+interface FastEthernet0/0.50
+ encapsulation dot1Q 50
+ ip address 192.39.50.1 255.255.255.0
+!
+interface Serial2/0
+ ip address 192.39.0.2 255.255.255.252
+!
+interface Serial3/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 192.39.0.0 0.0.0.3 area 0
+ network 192.39.40.0 0.0.0.255 area 0
+ network 192.39.50.0 0.0.0.255 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+end

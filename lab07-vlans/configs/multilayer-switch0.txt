@@ -1,0 +1,67 @@
+! Multilayer Switch0 — show running-config (unused interfaces omitted)
+!
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Switch
+!
+no profinet
+!
+ip routing
+!
+spanning-tree mode pvst
+!
+interface FastEthernet0/1
+ no switchport
+ ip address 192.39.0.5 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/3
+ switchport access vlan 70
+!
+interface FastEthernet0/4
+ switchport access vlan 60
+!
+interface FastEthernet0/5
+ switchport access vlan 50
+!
+interface FastEthernet0/6
+ switchport access vlan 10
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan60
+ mac-address 0002.4aa1.4d01
+ ip address 192.39.60.1 255.255.255.0
+!
+interface Vlan70
+ mac-address 0002.4aa1.4d02
+ ip address 192.39.70.1 255.255.255.0
+!
+router ospf 1
+ log-adjacency-changes
+ network 192.39.60.0 0.0.0.255 area 0
+ network 192.39.70.0 0.0.0.255 area 0
+ network 192.39.0.4 0.0.0.3 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+end
